@@ -56,9 +56,7 @@ pub fn install_tarball(file: &Path, app_id: &str) -> io::Result<(bool, String)> 
 
     if !output.status.success() {
         let code = output.status.code().unwrap_or(-1);
-        log.push_str(&format!(
-            "✘ Tar extraction failed with exit code {code}\n"
-        ));
+        log.push_str(&format!("✘ Tar extraction failed with exit code {code}\n"));
         return Ok((false, log));
     }
 
@@ -89,12 +87,7 @@ pub fn install_tarball(file: &Path, app_id: &str) -> io::Result<(bool, String)> 
         }
     }
 
-    match desktop::create_tarball_launcher(
-        app_id,
-        app_id,
-        &main_exe,
-        icon_name.as_deref(),
-    ) {
+    match desktop::create_tarball_launcher(app_id, app_id, &main_exe, icon_name.as_deref()) {
         Ok(desktop_path) => {
             log.push_str(&format!(
                 "AIOS: Created desktop launcher at: {}\n",
@@ -102,9 +95,7 @@ pub fn install_tarball(file: &Path, app_id: &str) -> io::Result<(bool, String)> 
             ));
         }
         Err(e) => {
-            log.push_str(&format!(
-                "⚠ AIOS: Failed to create desktop launcher: {e}\n"
-            ));
+            log.push_str(&format!("⚠ AIOS: Failed to create desktop launcher: {e}\n"));
         }
     }
 

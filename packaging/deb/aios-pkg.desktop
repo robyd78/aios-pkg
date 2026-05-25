@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=AIOS Package Installer
+Comment=AIOS TUI package installer
+Exec=ghostty -e aios-pkg
+Icon=utilities-terminal
+Categories=System;Utility;
+Terminal=false
+StartupNotify=false
+X-AIOS-System=true

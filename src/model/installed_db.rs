@@ -31,7 +31,9 @@ impl InstalledDb {
         let parent = path.parent().unwrap();
         fs::create_dir_all(parent).map_err(|e| e.to_string())?;
         let json = serde_json::to_string_pretty(self).map_err(|e| e.to_string())?;
-        fs::write(&path, json).map_err(|e| e.to_string())
+        let tmp_path = path.with_extension("tmp");
+        fs::write(&tmp_path, json).map_err(|e| e.to_string())?;
+        fs::rename(&tmp_path, &path).map_err(|e| e.to_string())
     }
 
     pub fn upsert(&mut self, app: InstalledApp) {

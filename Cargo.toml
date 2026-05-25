@@ -1,6 +1,6 @@
 [package]
 name = "aios-pkg"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
 
 [dependencies]
@@ -10,3 +10,10 @@ ratatui = "0.28"
 tempfile = "3"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
+toml = "0.8"
+dirs = "5"
+ureq = { version = "2", default-features = false, features = ["json", "tls"] }
+zbus = "5"
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+aios-net = { path = "../aios-net" }
+aios-display-tool = { path = "../aios-display-tool" }

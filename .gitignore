@@ -1,2 +1,13 @@
 target/
 **/target/
+
+# Packaging/build outputs
+packaging/deb/build/
+packaging/deb/out/
+*.deb
+*.log
+
+# Local/runtime state
+.local/
+tmp/
+dist/
